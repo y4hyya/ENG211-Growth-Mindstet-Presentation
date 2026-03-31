@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growth Mindset in Action | Yahya Emir Soyer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0f;
+            --text: #d4d4d8;
+            --heading: #fafafa;
+            --accent: #ef4444;
+            --growth: #22c55e;
+            --growth-dim: rgba(34, 197, 94, 0.12);
+            --fixed-col: #71717a;
+            --fixed-dim: rgba(113, 113, 122, 0.12);
+            --muted: #52525b;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        html, body {
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 40%, #111118 0%, var(--bg) 70%);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ───── Slide Layout ───── */
+        .slide {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 60px 100px;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.6s ease;
+        }
+        .slide.active { opacity: 1; visibility: visible; }
+
+        .slide-content {
+            max-width: 960px; width: 100%;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        /* ───── Fragment Animation ───── */
+        .fragment {
+            opacity: 0;
+            transform: translateY(14px);
+            filter: blur(3px);
+            transition: opacity 0.5s ease, transform 0.5s ease, filter 0.5s ease;
+        }
+        .fragment.visible {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        /* ───── Typography ───── */
+        h1 { font-size: 3.6rem; font-weight: 800; color: var(--heading); line-height: 1.1; text-align: center; }
+        h2 {
+            font-size: 2rem; font-weight: 700; color: var(--heading);
+            margin-bottom: 2.5rem; text-align: center;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+        }
+        h2::after {
+            content: ''; width: 48px; height: 3px; border-radius: 2px;
+            background: var(--accent);
+        }
+        h3 { font-size: 1.15rem; font-weight: 600; color: var(--heading); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+        /* ───── Slide 1 — Title ───── */
+        .course-label {
+            font-size: 0.85rem; font-weight: 500; letter-spacing: 0.15em;
+            text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem;
+        }
+        .subtitle {
+            font-size: 1.3rem; font-weight: 400; color: var(--text);
+            margin-top: 1rem; text-align: center;
+        }
+        .divider {
+            width: 60px; height: 1px;
+            background: var(--border); margin: 2rem 0;
+        }
+        .student-info {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 0.95rem; color: var(--muted);
+        }
+        .student-info .sep { color: var(--border); }
+
+        /* ───── Slide 2 — Outline ───── */
+        .outline-list {
+            display: flex; flex-direction: column; gap: 16px;
+            width: 100%; max-width: 480px;
+        }
+        .outline-item {
+            display: flex; align-items: center; gap: 20px;
+            padding: 16px 24px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            transition: border-color 0.3s;
+        }
+        .outline-item:hover { border-color: rgba(255,255,255,0.15); }
+        .outline-num {
+            font-size: 1.4rem; font-weight: 800; color: var(--accent);
+            min-width: 32px;
+        }
+        .outline-text { font-size: 1.05rem; color: var(--text); }
+
+        /* ───── Slide 3 — Comparison ───── */
+        .comparison {
+            display: flex; align-items: stretch; gap: 24px;
+            width: 100%;
+        }
+        .comparison-col {
+            flex: 1;
+            padding: 32px 28px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+        .comparison-col.fixed-card {
+            background: var(--fixed-dim);
+            border-color: rgba(113, 113, 122, 0.25);
+        }
+        .comparison-col.fixed-card h3 { color: var(--fixed-col); }
+        .comparison-col.growth-card {
+            background: var(--growth-dim);
+            border-color: rgba(34, 197, 94, 0.25);
+        }
+        .comparison-col.growth-card h3 { color: var(--growth); }
+        .comparison-col ul {
+            list-style: none; display: flex; flex-direction: column; gap: 12px;
+        }
+        .comparison-col ul li {
+            font-size: 1.05rem; color: var(--text);
+            padding-left: 20px; position: relative;
+        }
+        .comparison-col.fixed-card ul li::before {
+            content: ''; position: absolute; left: 0; top: 8px;
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--fixed-col);
+        }
+        .comparison-col.growth-card ul li::before {
+            content: ''; position: absolute; left: 0; top: 8px;
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--growth);
+        }
+        .vs-badge {
+            align-self: center;
+            font-size: 0.85rem; font-weight: 700; color: var(--muted);
+            letter-spacing: 0.1em;
+            display: flex; align-items: center;
+        }
+
+        /* ───── Slide 4 — Stats Grid ───── */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 20px; width: 100%;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px 16px;
+            text-align: center;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            transition: border-color 0.3s, background 0.3s;
+        }
+        .stat-card:hover {
+            border-color: rgba(239, 68, 68, 0.3);
+            background: rgba(239, 68, 68, 0.05);
+        }
+        .stat-number {
+            font-size: 3rem; font-weight: 900; color: var(--accent);
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.85rem; font-weight: 500; color: var(--muted);
+            text-transform: uppercase; letter-spacing: 0.05em;
+            line-height: 1.3;
+        }
+
+        /* ───── Slide 5 — Achievements ───── */
+        .achievements {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 20px; width: 100%; margin-bottom: 2.5rem;
+        }
+        .achievement {
+            text-align: center;
+            padding: 20px 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .achievement-num {
+            font-size: 2.2rem; font-weight: 900; color: var(--growth);
+            line-height: 1;
+        }
+        .achievement-label {
+            font-size: 0.8rem; font-weight: 500; color: var(--muted);
+            text-transform: uppercase; letter-spacing: 0.04em;
+            margin-top: 6px;
+        }
+
+        .quote-block {
+            border-left: 3px solid var(--accent);
+            padding: 24px 32px;
+            background: var(--card-bg);
+            border-radius: 0 12px 12px 0;
+            max-width: 700px; width: 100%;
+        }
+        .quote-text {
+            font-size: 1.2rem; font-weight: 400; font-style: italic;
+            color: var(--heading); line-height: 1.6;
+        }
+        .quote-author {
+            margin-top: 12px;
+            font-size: 0.9rem; font-weight: 600; color: var(--accent);
+            font-style: normal;
+        }
+
+        /* ───── Slide 6 — Takeaway ───── */
+        .takeaway-main {
+            font-size: 1.8rem; font-weight: 700; color: var(--heading);
+            text-align: center; line-height: 1.4; max-width: 700px;
+        }
+        .takeaway-sub {
+            font-size: 1.1rem; color: var(--text); text-align: center;
+            max-width: 600px; margin-top: 1.5rem; line-height: 1.6;
+        }
+
+        /* ───── Slide 7 — References ───── */
+        .references-list {
+            display: flex; flex-direction: column; gap: 20px;
+            width: 100%; max-width: 720px;
+            text-align: left;
+        }
+        .ref-item {
+            font-size: 0.95rem; color: var(--text); line-height: 1.6;
+            padding-left: 2rem; text-indent: -2rem;
+        }
+        .ref-item em { font-style: italic; }
+
+        /* ───── Slide 8 — Thank You ───── */
+        .thankyou h1 { font-size: 3.2rem; margin-bottom: 0.8rem; }
+        .thankyou p { font-size: 1.3rem; color: var(--muted); }
+
+        /* ───── MJ Image ───── */
+        .mj-image {
+            width: 320px; height: 210px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .mj-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        /* ───── Citation ───── */
+        .citation {
+            font-size: 0.8rem; color: var(--muted); margin-top: 2rem;
+            text-align: center;
+        }
+
+        /* ───── UI — Progress Bar ───── */
+        .progress-bar {
+            position: fixed; bottom: 0; left: 0;
+            height: 3px; width: 0;
+            background: var(--accent);
+            transition: width 0.4s ease;
+            z-index: 100;
+        }
+
+        /* ───── UI — Slide Counter ───── */
+        .slide-counter {
+            position: fixed; bottom: 16px; right: 28px;
+            font-size: 0.8rem; color: var(--muted);
+            z-index: 100; font-variant-numeric: tabular-nums;
+        }
+
+        /* ───── UI — Controls Hint ───── */
+        .controls-hint {
+            position: fixed; bottom: 16px; left: 28px;
+            font-size: 0.75rem; color: var(--muted);
+            z-index: 100;
+            opacity: 1; transition: opacity 1s ease;
+        }
+        .controls-hint.hidden { opacity: 0; pointer-events: none; }
+        .controls-hint kbd {
+            background: rgba(255,255,255,0.08);
+            padding: 2px 7px; border-radius: 4px;
+            font-family: inherit; font-size: 0.7rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* ───── UI — Speaker Notes ───── */
+        .speaker-notes {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            max-height: 220px;
+            background: #141418;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 0;
+            transform: translateY(100%);
+            transition: transform 0.35s ease;
+            z-index: 200; overflow-y: auto;
+        }
+        .speaker-notes.visible { transform: translateY(0); }
+        .notes-header {
+            padding: 10px 24px;
+            font-size: 0.75rem; font-weight: 600;
+            color: var(--accent); text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex; justify-content: space-between;
+            position: sticky; top: 0; background: #141418;
+        }
+        .notes-header span { color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: 0; }
+        .notes-content {
+            padding: 16px 24px 24px;
+            font-size: 0.95rem; line-height: 1.7; color: var(--text);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SLIDE 1 — TITLE                                 -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="slide active"
+         data-notes="Good morning/afternoon everyone. My name is Yahya Emir Soyer, and today I will be talking about Growth Mindset in Action — specifically, how Michael Jordan turned his failures into greatness.">
+        <div class="slide-content" style="align-items:center;">
+            <span class="course-label">ENG 211 &middot; Mini Presentation</span>
+            <h1>Growth Mindset<br>in Action</h1>
+            <p class="subtitle">How Michael Jordan Turned Failure into Greatness</p>
+            <div class="divider"></div>
+            <div class="student-info">
+                <span>Yahya Emir Soyer</span>
+                <span class="sep">&middot;</span>
+                <span>2694388</span>
+                <span class="sep">&middot;</span>
+                <span>Mathematics</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SLIDE 2 — OUTLINE                               -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="slide"
+         data-notes="Here is what I will cover today. First, I will briefly explain what a growth mindset is. Then, I will show you the failures that Michael Jordan went through. After that, we will see how he turned those failures into incredible success. And finally, I will share the key takeaway from his story.">
+        <div class="slide-content">
+            <h2>Outline</h2>
+            <div class="outline-list">
+                <div class="outline-item fragment">
+                    <span class="outline-num">01</span>
+                    <span class="outline-text">Fixed vs. Growth Mindset</span>
+                </div>
+                <div class="outline-item fragment">
+                    <span class="outline-num">02</span>
+                    <span class="outline-text">Michael Jordan's Failures</span>
+                </div>
+                <div class="outline-item fragment">
+                    <span class="outline-num">03</span>
+                    <span class="outline-text">From Failure to Greatness</span>
+                </div>
+                <div class="outline-item fragment">
+                    <span class="outline-num">04</span>
+                    <span class="outline-text">Key Takeaway</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SLIDE 3 — FIXED vs. GROWTH MINDSET              -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="slide"
+         data-notes="So, what is a growth mindset? According to psychologist Carol Dweck, there are two types of mindsets. As you can see on the left, a fixed mindset is the belief that our abilities and intelligence are set in stone. People with this mindset tend to avoid challenges, give up easily, and see effort as pointless. Now, if we look at the right side, a growth mindset is the complete opposite. It is the belief that we can develop our abilities through dedication and hard work. These people embrace challenges and persist through setbacks. With this in mind, let us look at one of the greatest examples of growth mindset in history.">
+        <div class="slide-content">
+            <h2>Fixed vs. Growth Mindset</h2>
+            <div class="comparison">
+                <div class="comparison-col fixed-card fragment">
+                    <h3>Fixed Mindset</h3>
+                    <ul>
+                        <li>"Talent is innate"</li>
+                        <li>Avoids challenges</li>
+                        <li>Gives up easily</li>
+                        <li>Sees effort as pointless</li>
+                    </ul>
+                </div>
+                <span class="vs-badge">VS</span>
+                <div class="comparison-col growth-card fragment">
+                    <h3>Growth Mindset</h3>
+                    <ul>
+                        <li>"Talent is developed"</li>
+                        <li>Embraces challenges</li>
+                        <li>Persists through setbacks</li>
+                        <li>Sees effort as the path</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="citation fragment">(Dweck, 2006)</p>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SLIDE 4 — THE FAILURES                          -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="slide"
+         data-notes="Now, everyone knows Michael Jordan as the greatest basketball player of all time. But what most people do not realize are the failures behind his success. As you can see here, he missed more than 9,000 shots throughout his career. He lost almost 300 games. He was trusted 26 times to take the game-winning shot — and missed. And perhaps most surprisingly, as a sophomore, he was cut from his high school varsity basketball team. These are not small failures — these are massive, public, repeated setbacks.">
+        <div class="slide-content">
+            <h2>The Failures Nobody Talks About</h2>
+            <div class="stats-grid">
+                <div class="stat-card fragment">
+                    <span class="stat-number">9,000+</span>
+                    <span class="stat-label">Shots<br>Missed</span>
+                </div>
+                <div class="stat-card fragment">
+                    <span class="stat-number">300</span>
+                    <span class="stat-label">Games<br>Lost</span>
+                </div>
+                <div class="stat-card fragment">
+                    <span class="stat-number">26</span>
+                    <span class="stat-label">Game-Winners<br>Missed</span>
+                </div>
+                <div class="stat-card fragment">
+                    <span class="stat-number">1</span>
+                    <span class="stat-label">Cut from<br>HS Team</span>
+                </div>
+            </div>
+            <p class="citation fragment">(Lazenby, 2014)</p>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SLIDE 5 — FROM FAILURE TO GREATNESS             -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="slide"
+         data-notes="But here is where growth mindset comes to life. Instead of giving up, Jordan used every single failure as motivation to improve. As you can see, he went on to win 6 NBA Championships, 5 MVP awards, 6 Finals MVPs, and 2 Olympic Gold medals. And as Jordan himself famously said — and I would like you to look at this quote — 'I have failed over and over and over again in my life. And that is why I succeed.' He did not succeed despite his failures. He succeeded because of them. That is growth mindset in action.">
+        <div class="slide-content">
+            <h2>From Failure to Greatness</h2>
+            <div class="achievements fragment">
+                <div class="achievement">
+                    <div class="achievement-num">6&times;</div>
+                    <div class="achievement-label">NBA Champion</div>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-num">5&times;</div>
+                    <div class="achievement-label">MVP</div>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-num">6&times;</div>
+                    <div class="achievement-label">Finals MVP</div>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-num">2&times;</div>
+                    <div class="achievement-label">Olympic Gold</div>
+                </div>
+            </div>
+            <div class="quote-block fragment">
+                <p class="quote-text">"I've failed over and over and over again in my life. And that is why I succeed."</p>
+                <p class="quote-author">&mdash; Michael Jordan</p>
+            </div>
+            <div class="mj-image fragment">
+                <img src="MJ-image.jpeg" alt="Michael Jordan embracing the NBA Championship trophy">
+            </div>
+            <p class="citation fragment">(Nike, 1997; Lazenby, 2014)</p>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SLIDE 6 — KEY TAKEAWAY                          -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="slide"
+         data-notes="So what is the key takeaway from all of this? As you can see on the slide, failure is not the opposite of success — it is part of it. When we adopt a growth mindset, we stop seeing setbacks as dead ends and start seeing them as stepping stones. Michael Jordan is living proof that embracing failure, learning from it, and persisting through it is what leads to greatness.">
+        <div class="slide-content" style="align-items:center;">
+            <h2>Key Takeaway</h2>
+            <p class="takeaway-main fragment">Failure is not the opposite of success &mdash; it is part of it.</p>
+            <p class="takeaway-sub fragment">When we adopt a growth mindset, every setback becomes a stepping stone. Michael Jordan is living proof that embracing failure is what leads to greatness.</p>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SLIDE 7 — REFERENCES                           -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="slide"
+         data-notes="Here are my references.">
+        <div class="slide-content">
+            <h2>References</h2>
+            <div class="references-list">
+                <p class="ref-item">Dweck, C. S. (2006). <em>Mindset: The new psychology of success</em>. Random House.</p>
+                <p class="ref-item">Lazenby, R. (2014). <em>Michael Jordan: The life</em>. Little, Brown and Company.</p>
+                <p class="ref-item">Nike. (1997). <em>Failure</em> [Television commercial]. Wieden+Kennedy.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SLIDE 8 — THANK YOU                             -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="slide"
+         data-notes="Thank you for listening. Do you have any questions?">
+        <div class="slide-content thankyou" style="align-items:center;">
+            <h1>Thank You!</h1>
+            <div class="divider"></div>
+            <p style="font-size:1.3rem; color:var(--muted); margin-top:0.5rem;">Any Questions?</p>
+        </div>
+    </div>
+
+    <!-- ═══ UI ═══ -->
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-counter" id="slideCounter"></div>
+    <div class="controls-hint" id="controlsHint">
+        <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate &nbsp;&middot;&nbsp;
+        <kbd>S</kbd> speaker notes &nbsp;&middot;&nbsp;
+        <kbd>F</kbd> fullscreen
+    </div>
+
+    <div class="speaker-notes" id="speakerNotes">
+        <div class="notes-header">
+            Speaker Notes
+            <span>Press S to close</span>
+        </div>
+        <div class="notes-content" id="notesContent"></div>
+    </div>
+
+    <script>
+        class Presentation {
+            constructor() {
+                this.slides = Array.from(document.querySelectorAll('.slide'));
+                this.current = 0;
+                this.fragments = this.slides.map(s => Array.from(s.querySelectorAll('.fragment')));
+                this.fragIndex = this.slides.map(() => 0);
+                this.notesVisible = false;
+
+                this.updateUI();
+                document.addEventListener('keydown', e => this.onKey(e));
+                document.addEventListener('click', e => {
+                    if (e.target.closest('.speaker-notes') || e.target.closest('.controls-hint')) return;
+                    e.clientX > window.innerWidth / 2 ? this.next() : this.prev();
+                });
+
+                setTimeout(() => {
+                    document.getElementById('controlsHint').classList.add('hidden');
+                }, 6000);
+            }
+
+            show(index) {
+                this.slides.forEach(s => s.classList.remove('active'));
+                this.slides[index].classList.add('active');
+                this.current = index;
+                this.updateUI();
+            }
+
+            next() {
+                const fi = this.fragIndex[this.current];
+                const frags = this.fragments[this.current];
+                if (fi < frags.length) {
+                    frags[fi].classList.add('visible');
+                    this.fragIndex[this.current]++;
+                } else if (this.current < this.slides.length - 1) {
+                    this.show(this.current + 1);
+                }
+            }
+
+            prev() {
+                if (this.current > 0) {
+                    this.fragments[this.current].forEach(f => f.classList.remove('visible'));
+                    this.fragIndex[this.current] = 0;
+                    const prev = this.current - 1;
+                    this.show(prev);
+                    this.fragments[prev].forEach(f => f.classList.add('visible'));
+                    this.fragIndex[prev] = this.fragments[prev].length;
+                }
+            }
+
+            onKey(e) {
+                switch (e.key) {
+                    case 'ArrowRight': case 'ArrowDown': case ' ':
+                        e.preventDefault(); this.next(); break;
+                    case 'ArrowLeft': case 'ArrowUp':
+                        e.preventDefault(); this.prev(); break;
+                    case 's': case 'S':
+                        this.toggleNotes(); break;
+                    case 'f': case 'F':
+                        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+                        else document.exitFullscreen();
+                        break;
+                }
+            }
+
+            toggleNotes() {
+                this.notesVisible = !this.notesVisible;
+                document.getElementById('speakerNotes').classList.toggle('visible', this.notesVisible);
+            }
+
+            updateUI() {
+                const total = this.slides.length;
+                const pct = (this.current / (total - 1)) * 100;
+                document.getElementById('progressBar').style.width = pct + '%';
+                document.getElementById('slideCounter').textContent = (this.current + 1) + ' / ' + total;
+                const notes = this.slides[this.current].dataset.notes || '';
+                document.getElementById('notesContent').textContent = notes;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => new Presentation());
+    </script>
+</body>
+</html>
